@@ -28,7 +28,8 @@ module Shotstack
           :'MuxDestination',
           :'S3Destination',
           :'ShotstackDestination',
-          :'VimeoDestination'
+          :'VimeoDestination',
+          :'YoutubeDestination'
         ]
       end
 
