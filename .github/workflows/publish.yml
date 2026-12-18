@@ -1,0 +1,60 @@
+name: Publish
+
+# A regeneration that lands on main changes .oas-version. Run by hand to retry a failed publish.
+on:
+  push:
+    branches: [main]
+    paths: ['.oas-version']
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout OAS repo
+        uses: actions/checkout@v4
+        with:
+          repository: shotstack/oas-api-definition
+          path: _oas
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Check the gem installs and works
+        run: bash _oas/scripts/sdk/smoke-test.sh ruby .
+
+      - name: Check RubyGems for this version
+        id: rubygems
+        run: |
+          if curl -sf "https://rubygems.org/api/v2/rubygems/shotstack/versions/$(cat .oas-version).json" >/dev/null; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure RubyGems credentials
+        if: steps.rubygems.outputs.published != 'true'
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
+
+      - name: Publish to RubyGems
+        if: steps.rubygems.outputs.published != 'true'
+        run: |
+          gem build shotstack.gemspec
+          gem push "shotstack-$(cat .oas-version).gem"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$(cat .oas-version)"
+          gh release view "v${V}" >/dev/null 2>&1 ||
+            gh release create "v${V}" --target "${GITHUB_SHA}" --notes "Generated from @shotstack/schemas v${V}"
