@@ -13,6 +13,7 @@ For examples of how to use the SDK to create videos using code checkout the Ruby
 ## Contents <!-- omit in toc -->
 - [Using the Ruby SDK](#using-the-ruby-sdk)
     - [Installation](#installation)
+    - [Upgrading from 0.2.x](#upgrading-from-02x)
   - [Video Editing](#video-editing)
     - [Video Editing Example](#video-editing-example)
     - [Status Check Example](#status-check-example)
@@ -86,6 +87,12 @@ For examples of how to use the SDK to create videos using code checkout the Ruby
 ```bash
 gem install shotstack
 ```
+
+### Upgrading from 0.2.x
+
+The client classes and methods are the same as in 0.2.x, except `CreateApi` and its models: the Create API is no
+longer part of the API definition. 1.x adds models for the features added to the API since, and its version matches the [Shotstack OpenAPI definition](https://github.com/shotstack/oas-api-definition) it is
+generated from.
 
 ## Video Editing
 
