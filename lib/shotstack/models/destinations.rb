@@ -28,7 +28,8 @@ module Shotstack
           :'MuxDestination',
           :'S3Destination',
           :'ShotstackDestination',
-          :'VimeoDestination'
+          :'VimeoDestination',
+          :'YoutubeDestination'
         ]
       end
 
@@ -66,7 +67,7 @@ module Shotstack
         when 'Boolean'
           return data if data.instance_of?(TrueClass) || data.instance_of?(FalseClass)
         when 'Float'
-          return data if data.instance_of?(Float)
+          return data.to_f if data.is_a?(Numeric)
         when 'Integer'
           return data if data.instance_of?(Integer)
         when 'Time'
