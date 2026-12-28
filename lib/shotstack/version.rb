@@ -11,5 +11,5 @@ Generator version: 7.4.0
 =end
 
 module Shotstack
-  VERSION = '1.28.1'
+  VERSION = '1.29.0'
 end
