@@ -22,6 +22,12 @@ module Shotstack
     # The transition out. Available transitions are:   <ul>     <li>`fade` - fade out</li>     <li>`reveal` - reveal from right to left</li>     <li>`wipeLeft` - fade across screen to the left</li>     <li>`wipeRight` - fade across screen to the right</li>     <li>`slideLeft` - move slightly left and fade out</li>     <li>`slideRight` - move slightly right and fade out</li>     <li>`slideUp` - move slightly up and fade out</li>     <li>`slideDown` - move slightly down and fade out</li>     <li>`carouselLeft` - slide out from right to left</li>     <li>`carouselRight` - slide out from left to right</li>     <li>`carouselUp` - slide out from bottom to top</li>     <li>`carouselDown` - slide out from top  to bottom</li>     <li>`shuffleTopRight` - rotate out from top right</li>     <li>`shuffleRightTop` - rotate out from right top</li>     <li>`shuffleRightBottom` - rotate out from right bottom</li>     <li>`shuffleBottomRight` - rotate out from bottom right</li>     <li>`shuffleBottomLeft` - rotate out from bottom left</li>     <li>`shuffleLeftBottom` - rotate out from left bottom</li>     <li>`shuffleLeftTop` - rotate out from left top</li>     <li>`shuffleTopLeft` - rotate out from top left</li>     <li>`zoom` - fast zoom out</li>   </ul> The transition speed can also be controlled by appending `Fast` or `Slow` to any transition except `zoom`, e.g. `fadeFast` or `carouselLeftSlow`.
     attr_accessor :out
 
+    # **Beta: this may still change.** How long the transition in takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.
+    attr_accessor :in_length
+
+    # **Beta: this may still change.** How long the transition out takes, in seconds. Replaces the speed set by the transition name, and is limited to the length of the Clip.
+    attr_accessor :out_length
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -48,7 +54,9 @@ module Shotstack
     def self.attribute_map
       {
         :'_in' => :'in',
-        :'out' => :'out'
+        :'out' => :'out',
+        :'in_length' => :'inLength',
+        :'out_length' => :'outLength'
       }
     end
 
@@ -61,7 +69,9 @@ module Shotstack
     def self.openapi_types
       {
         :'_in' => :'String',
-        :'out' => :'String'
+        :'out' => :'String',
+        :'in_length' => :'Float',
+        :'out_length' => :'Float'
       }
     end
 
@@ -93,6 +103,14 @@ module Shotstack
       if attributes.key?(:'out')
         self.out = attributes[:'out']
       end
+
+      if attributes.key?(:'in_length')
+        self.in_length = attributes[:'in_length']
+      end
+
+      if attributes.key?(:'out_length')
+        self.out_length = attributes[:'out_length']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -100,6 +118,14 @@ module Shotstack
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@in_length.nil? && @in_length < 0.1
+        invalid_properties.push('invalid value for "in_length", must be greater than or equal to 0.1.')
+      end
+
+      if !@out_length.nil? && @out_length < 0.1
+        invalid_properties.push('invalid value for "out_length", must be greater than or equal to 0.1.')
+      end
+
       invalid_properties
     end
 
@@ -111,6 +137,8 @@ module Shotstack
       return false unless _in_validator.valid?(@_in)
       out_validator = EnumAttributeValidator.new('String', ["none", "fade", "fadeSlow", "fadeFast", "reveal", "revealSlow", "revealFast", "wipeLeft", "wipeLeftSlow", "wipeLeftFast", "wipeRight", "wipeRightSlow", "wipeRightFast", "slideLeft", "slideLeftSlow", "slideLeftFast", "slideRight", "slideRightSlow", "slideRightFast", "slideUp", "slideUpSlow", "slideUpFast", "slideDown", "slideDownSlow", "slideDownFast", "carouselLeft", "carouselLeftSlow", "carouselLeftFast", "carouselRight", "carouselRightSlow", "carouselRightFast", "carouselUp", "carouselUpSlow", "carouselUpFast", "carouselDown", "carouselDownSlow", "carouselDownFast", "shuffleTopRight", "shuffleTopRightSlow", "shuffleTopRightFast", "shuffleRightTop", "shuffleRightTopSlow", "shuffleRightTopFast", "shuffleRightBottom", "shuffleRightBottomSlow", "shuffleRightBottomFast", "shuffleBottomRight", "shuffleBottomRightSlow", "shuffleBottomRightFast", "shuffleBottomLeft", "shuffleBottomLeftSlow", "shuffleBottomLeftFast", "shuffleLeftBottom", "shuffleLeftBottomSlow", "shuffleLeftBottomFast", "shuffleLeftTop", "shuffleLeftTopSlow", "shuffleLeftTopFast", "shuffleTopLeft", "shuffleTopLeftSlow", "shuffleTopLeftFast", "zoom"])
       return false unless out_validator.valid?(@out)
+      return false if !@in_length.nil? && @in_length < 0.1
+      return false if !@out_length.nil? && @out_length < 0.1
       true
     end
 
@@ -134,13 +162,43 @@ module Shotstack
       @out = out
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] in_length Value to be assigned
+    def in_length=(in_length)
+      if in_length.nil?
+        fail ArgumentError, 'in_length cannot be nil'
+      end
+
+      if in_length < 0.1
+        fail ArgumentError, 'invalid value for "in_length", must be greater than or equal to 0.1.'
+      end
+
+      @in_length = in_length
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] out_length Value to be assigned
+    def out_length=(out_length)
+      if out_length.nil?
+        fail ArgumentError, 'out_length cannot be nil'
+      end
+
+      if out_length < 0.1
+        fail ArgumentError, 'invalid value for "out_length", must be greater than or equal to 0.1.'
+      end
+
+      @out_length = out_length
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
           _in == o._in &&
-          out == o.out
+          out == o.out &&
+          in_length == o.in_length &&
+          out_length == o.out_length
     end
 
     # @see the `==` method
@@ -152,7 +210,7 @@ module Shotstack
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [_in, out].hash
+      [_in, out, in_length, out_length].hash
     end
 
     # Builds the object from hash

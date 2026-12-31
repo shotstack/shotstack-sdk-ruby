@@ -20,6 +20,7 @@ module Shotstack
       # List of class defined in oneOf (OpenAPI v3)
       def openapi_one_of
         [
+          :'AdjustmentAsset',
           :'AudioAsset',
           :'CaptionAsset',
           :'Html5Asset',
@@ -47,6 +48,7 @@ module Shotstack
       # Discriminator's mapping (OpenAPI v3)
       def openapi_discriminator_mapping
         {
+          :'adjustment' => :'AdjustmentAsset',
           :'audio' => :'AudioAsset',
           :'caption' => :'CaptionAsset',
           :'html' => :'HtmlAsset',

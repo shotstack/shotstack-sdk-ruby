@@ -23,13 +23,15 @@ module Shotstack
           :'BlurFilter',
           :'BrightnessFilter',
           :'ContrastFilter',
+          :'EffectFilter',
           :'GradeFilter',
           :'HueFilter',
           :'NegativeFilter',
           :'PixelateFilter',
           :'RgbSplitFilter',
           :'SaturationFilter',
-          :'SharpenFilter'
+          :'SharpenFilter',
+          :'VignetteFilter'
         ]
       end
 
@@ -44,13 +46,20 @@ module Shotstack
           :'blur' => :'BlurFilter',
           :'brightness' => :'BrightnessFilter',
           :'contrast' => :'ContrastFilter',
+          :'dusk' => :'EffectFilter',
+          :'faded' => :'EffectFilter',
           :'grade' => :'GradeFilter',
           :'hue' => :'HueFilter',
+          :'mono' => :'EffectFilter',
           :'negative' => :'NegativeFilter',
+          :'noir' => :'EffectFilter',
           :'pixelate' => :'PixelateFilter',
           :'rgbSplit' => :'RgbSplitFilter',
           :'saturation' => :'SaturationFilter',
-          :'sharpen' => :'SharpenFilter'
+          :'sepia' => :'EffectFilter',
+          :'sharpen' => :'SharpenFilter',
+          :'silver' => :'EffectFilter',
+          :'vignette' => :'VignetteFilter'
         }
       end
 

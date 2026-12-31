@@ -52,6 +52,9 @@ module Shotstack
     # A list of filters to apply to the Clip, in the order they appear. Each filter has a `type` and its own properties. The same type can be used more than once and numeric properties can be animated with [Tween](./#tocs_tween) objects. If `filter` is also set, the filters in this list are applied before it.
     attr_accessor :filters
 
+    # **Beta: this may still change.** How the colors of the Clip mix with the tracks below it. The values are the same as the CSS `mix-blend-mode` property. <ul>   <li>`normal` <b>(default)</b> - cover what is below</li>   <li>`multiply` - darken, so white disappears</li>   <li>`screen` - lighten, so black disappears</li>   <li>`overlay` - multiply the dark areas and screen the light areas</li>   <li>`darken` - keep the darker color</li>   <li>`lighten` - keep the lighter color</li>   <li>`color-dodge` - brighten what is below to reflect the Clip</li>   <li>`color-burn` - darken what is below to reflect the Clip</li>   <li>`hard-light` - like `overlay`, decided by the colors of the Clip</li>   <li>`soft-light` - a softer `hard-light`</li>   <li>`difference` - subtract the darker color from the lighter one</li>   <li>`exclusion` - like `difference` with less contrast</li>   <li>`plus-lighter` - add the colors together</li> </ul>
+    attr_accessor :blend_mode
+
     attr_accessor :opacity
 
     attr_accessor :transform
@@ -98,6 +101,7 @@ module Shotstack
         :'effect' => :'effect',
         :'filter' => :'filter',
         :'filters' => :'filters',
+        :'blend_mode' => :'blendMode',
         :'opacity' => :'opacity',
         :'transform' => :'transform',
         :'_alias' => :'alias'
@@ -126,6 +130,7 @@ module Shotstack
         :'effect' => :'String',
         :'filter' => :'String',
         :'filters' => :'Array<Filter>',
+        :'blend_mode' => :'String',
         :'opacity' => :'ClipOpacity',
         :'transform' => :'Transformation',
         :'_alias' => :'String'
@@ -217,6 +222,10 @@ module Shotstack
         end
       end
 
+      if attributes.key?(:'blend_mode')
+        self.blend_mode = attributes[:'blend_mode']
+      end
+
       if attributes.key?(:'opacity')
         self.opacity = attributes[:'opacity']
       end
@@ -290,6 +299,8 @@ module Shotstack
       return false unless effect_validator.valid?(@effect)
       filter_validator = EnumAttributeValidator.new('String', ["none", "blur", "boost", "contrast", "darken", "greyscale", "lighten", "muted", "negative"])
       return false unless filter_validator.valid?(@filter)
+      blend_mode_validator = EnumAttributeValidator.new('String', ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "plus-lighter"])
+      return false unless blend_mode_validator.valid?(@blend_mode)
       return false if !@_alias.nil? && @_alias !~ Regexp.new(/^[A-Za-z0-9_-]+$/)
       true
     end
@@ -370,6 +381,16 @@ module Shotstack
       @filter = filter
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] blend_mode Object to be assigned
+    def blend_mode=(blend_mode)
+      validator = EnumAttributeValidator.new('String', ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "plus-lighter"])
+      unless validator.valid?(blend_mode)
+        fail ArgumentError, "invalid value for \"blend_mode\", must be one of #{validator.allowable_values}."
+      end
+      @blend_mode = blend_mode
+    end
+
     # Custom attribute writer method with validation
     # @param [Object] _alias Value to be assigned
     def _alias=(_alias)
@@ -404,6 +425,7 @@ module Shotstack
           effect == o.effect &&
           filter == o.filter &&
           filters == o.filters &&
+          blend_mode == o.blend_mode &&
           opacity == o.opacity &&
           transform == o.transform &&
           _alias == o._alias
@@ -418,7 +440,7 @@ module Shotstack
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, asset, start, length, fit, scale, width, height, position, offset, transition, effect, filter, filters, opacity, transform, _alias].hash
+      [id, asset, start, length, fit, scale, width, height, position, offset, transition, effect, filter, filters, blend_mode, opacity, transform, _alias].hash
     end
 
     # Builds the object from hash
